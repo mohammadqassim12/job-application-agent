@@ -1,0 +1,36 @@
+# The agent writes this file. It records the setup progress and the run state.
+# You can read it, but do not edit it unless the agent tells you to.
+
+setup:
+  isComplete: false
+  completedSteps: []          # step names from the job-setup skill
+
+# What the setup confirmed. A later run uses it to tell "never connected" from "disconnected".
+access:
+  mail: ""                    # for example "gmail", or "none"
+  sheets: ""                  # for example "google-sheets", or "none"
+  jobSearch: []               # for example ["indeed", "ziprecruiter"]
+  browser: ""                 # "chrome-extension" | "built-in" | "none"
+  hasScheduler: false
+  hasNotifications: false
+  hasCalendar: false
+
+sheet:
+  spreadsheetId: ""
+  url: ""
+  applicationsTab: "Applications"
+  accountsTab: "Accounts"
+
+inbox:
+  address: ""                 # the job-search mailbox that the candidate confirmed
+  lastCheckedAt: ""           # UTC time of the last check for employer replies
+  alertsCheckedAt: ""         # UTC time of the last read of job-alert emails
+
+scheduledTasks:
+  dailyRun: ""                # task id
+  inboxCheck: ""              # task id
+
+lastRun:
+  at: ""
+  mode: ""                    # attended | unattended
+  summary: ""

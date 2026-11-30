@@ -1,0 +1,38 @@
+# Your answers to the questions that application forms ask again and again.
+# The agent uses these answers word for word. It never invents an answer.
+# When a form asks a question that is not here:
+#   in the review queue, the agent asks you;
+#   in a batch, the agent sets that application to "blocked" and continues with the next one.
+# Your answer goes to the "learned" list, so you answer each question one time only.
+# The more answers this file has, the fewer applications a batch sets aside.
+
+standard:
+  salaryExpectation: ""         # for example "USD 95,000 - 110,000, flexible for the right role"
+  salaryExpectationNumber: ""   # one number, for a form that does not accept a range. For example "100000"
+  noticePeriod: ""
+  reasonForLeaving: ""
+  howDidYouHearAboutUs: "Company careers page"
+  isOver18: true
+  hasNonCompeteAgreement: false
+  isWillingToDoBackgroundCheck: true
+  hasRelativesAtCompany: false
+  hasWorkedHereBefore: false
+
+# Voluntary self-identification questions (equal opportunity forms).
+# The default is to decline. Change a value only if you want to disclose it.
+demographics:
+  gender: "Decline to self-identify"
+  raceEthnicity: "Decline to self-identify"
+  veteranStatus: "Decline to self-identify"
+  disabilityStatus: "Decline to self-identify"
+
+# Open questions. The agent writes a new answer for each company and follows your guidance.
+# It uses only facts from your resume and from this file.
+openQuestions:
+  - topic: "Why do you want to work here?"
+    guidance: ""                # for example "3-4 sentences. Connect the company product to my last two roles."
+  - topic: "Tell us about yourself"
+    guidance: ""
+
+# The agent adds entries here: { question, answer, firstAskedBy, addedOn }
+learned: []

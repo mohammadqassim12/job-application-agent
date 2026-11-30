@@ -1,0 +1,30 @@
+{
+  "name": "job-application-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Claude-operated job search: find postings, tailor the resume, apply with approval, watch the mailbox, keep a tracker.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup:files": "node bin/init.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chrome-launcher": "^1.2.3",
+    "csv-stringify": "^6.9.0",
+    "escape-string-regexp": "^5.0.0",
+    "handlebars": "^4.7.10",
+    "html-entities": "^2.6.0",
+    "html-to-text": "^10.0.1",
+    "luxon": "^3.7.2",
+    "normalize-url": "^10.0.0",
+    "pdf-lib": "^1.17.1",
+    "proper-lockfile": "^4.1.2",
+    "slugify": "^1.6.9",
+    "write-file-atomic": "^8.0.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}

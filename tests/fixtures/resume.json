@@ -1,0 +1,74 @@
+{
+  "basics": {
+    "name": "Jordan Example",
+    "label": "Backend Software Engineer",
+    "email": "jordan@example.com",
+    "phone": "+1 555 010 0199",
+    "url": "https://jordan.example.com",
+    "summary": "Backend engineer with 6 years of experience in payment systems and developer tools. Builds reliable APIs in TypeScript and Go and improves them with measurement.",
+    "location": { "city": "Austin", "region": "TX", "countryCode": "US" },
+    "profiles": [
+      { "network": "LinkedIn", "url": "https://www.linkedin.com/in/jordan-example" },
+      { "network": "GitHub", "url": "https://github.com/jordan-example" }
+    ]
+  },
+  "work": [
+    {
+      "name": "Northwind Payments",
+      "position": "Senior Software Engineer",
+      "location": "Austin, TX",
+      "startDate": "2022-03",
+      "endDate": "",
+      "summary": "Technical lead for the ledger team of 5 engineers.",
+      "highlights": [
+        "Designed an idempotent ledger service in Go that processes 40 million transactions each month.",
+        "Reduced p99 API latency from 900 ms to 210 ms with query tuning in PostgreSQL and a Redis cache.",
+        "Moved 14 services from virtual machines to Kubernetes with no customer downtime.",
+        "Mentored 3 engineers who were promoted in 18 months."
+      ]
+    },
+    {
+      "name": "Contoso Labs",
+      "position": "Software Engineer",
+      "location": "Remote",
+      "startDate": "2019-06",
+      "endDate": "2022-02",
+      "summary": "",
+      "highlights": [
+        "Built a TypeScript SDK and a REST API that 250 business customers use.",
+        "Wrote the CI pipeline in GitHub Actions and decreased build time by 60%.",
+        "Added contract tests that found 30 breaking changes before release."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of Texas at Austin",
+      "area": "Computer Science",
+      "studyType": "BSc",
+      "startDate": "2015",
+      "endDate": "2019",
+      "score": ""
+    }
+  ],
+  "skills": [
+    { "name": "Languages", "keywords": ["Go", "TypeScript", "Python", "SQL"] },
+    { "name": "Infrastructure", "keywords": ["PostgreSQL", "Redis", "Kubernetes", "AWS", "Terraform"] },
+    { "name": "Practices", "keywords": ["API design", "Observability", "CI/CD"] }
+  ],
+  "projects": [
+    {
+      "name": "ledger-lint",
+      "description": "Open-source tool that finds double-entry bookkeeping errors in SQL migrations.",
+      "url": "https://github.com/jordan-example/ledger-lint",
+      "highlights": ["1,200 GitHub stars."]
+    }
+  ],
+  "certificates": [
+    { "name": "AWS Certified Solutions Architect - Associate", "issuer": "Amazon Web Services", "date": "2023-05" }
+  ],
+  "languages": [
+    { "language": "English", "fluency": "Native" },
+    { "language": "Spanish", "fluency": "Professional" }
+  ]
+}

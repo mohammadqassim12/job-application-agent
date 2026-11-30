@@ -1,0 +1,92 @@
+# What jobs you want and how the agent must work.
+# Check this file after each change:  node bin/jobs.js preferences
+
+roles:
+  # A posting is a candidate only if its title contains one of these phrases.
+  # Empty list = all titles.
+  titlesInclude: []
+  # A posting is rejected if its title contains one of these phrases.
+  titlesExclude: ["intern", "internship"]
+  seniority: []             # for example ["mid", "senior"]
+  # Describe the work you want in your own words. The agent uses this to score the fit.
+  summary: ""
+
+locations:
+  # Phrases that must be in the posting location, for example ["New York", "NY", "United States"].
+  # Empty list = all locations.
+  accept: []
+  remoteOk: true
+  remoteRegions: ""         # for example "Remote roles that employ people in Canada"
+
+compensation:
+  currency: "USD"
+  minimumAnnual: 0          # 0 = no minimum. Postings without a salary are not rejected.
+
+# Each line is a condition that rejects a posting, in your own words.
+# Examples: "needs a security clearance", "commission-only pay", "more than 25% travel".
+dealBreakers: []
+niceToHave: []
+
+companies:
+  blocklist: []             # companies you do not want, your current employer included
+
+fit:
+  minimumScore: 70          # 0-100. Postings below this score are dismissed.
+
+limits:
+  maxPostingAgeDays: 30
+  maxCandidatesPerRun: 25   # postings that the agent scores in one run
+  maxPreparedPerDay: 5      # applications that the agent prepares in one day
+  maxApplicationsPerDay: 10 # applications that the agent submits in one day. A batch stops here too.
+  followUpAfterDays: 10     # the agent reminds you if there is no reply after this time
+
+sources:
+  indeedConnector: true     # the official Indeed connector in Claude
+  zipRecruiterConnector: false
+  jobAlertEmails: true      # job alert emails from LinkedIn, Indeed, and other sites
+  # Career pages of companies you like. Find the board name with:
+  #   node bin/jobs.js probe "Company Name"
+  companyBoards: []
+  #  - { ats: greenhouse, board: "examplecompany", company: "Example Company" }
+  #  - { ats: lever, board: "examplecompany" }
+  #  - { ats: ashby, board: "examplecompany" }
+  # Saved search pages that the agent opens in the browser. Used only when you are present.
+  searchPages: []
+  # The agent searches LinkedIn jobs in the browser where you are signed in.
+  # Used only when you are present. LinkedIn's user agreement does not permit automated tools,
+  # and LinkedIn can restrict an account that uses them. Keep these numbers low.
+  linkedinSearch:
+    enabled: false
+    maxSearchesPerRun: 3      # one job title and one place for each search
+    maxResultsPerSearch: 25   # results that the agent reads from one search
+
+resume:
+  paperSize: letter         # letter | a4
+  maxPages: 2
+  coverLetter: whenRequested  # never | whenRequested | always
+
+notifications:
+  # assessment | interview | offer | rejected | needsAction | dailySummary
+  notifyOn: [assessment, interview, offer, rejected, needsAction]
+
+# Cron expressions in your local time: minute hour day-of-month month day-of-week.
+schedule:
+  dailyRun: "0 9 * * 1-5"       # 09:00, Monday to Friday
+  inboxCheck: "0 13,17 * * *"   # 13:00 and 17:00 each day
+
+# There are two ways to send applications.
+#   Batch:        type "/job-apply 10" or "apply for 10 jobs". The agent sends 10 and stops.
+#                 It asks no question between the applications.
+#   Review queue: type "/job-apply". You approve each application before the agent sends it.
+#
+# This setting is for the review queue only. A batch does not use it.
+# true  = the agent shows you each filled form and waits for your "yes" before it submits.
+# false = your approval in the review queue of that session is the "yes" for a form that needs
+#         no new answer and no new account. In all other cases the agent asks.
+confirmEachSubmission: true
+
+# true  = the agent can send an application with LinkedIn "Easy Apply" or "Indeed Apply" when
+#         the posting has no form on the employer's site. These buttons use your account on
+#         that site, so the account risk is the same as for the LinkedIn search.
+# false = the agent sets such a posting to "blocked" and gives you the link.
+useQuickApply: false

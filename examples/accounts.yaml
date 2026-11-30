@@ -1,0 +1,24 @@
+# The list of your job-site accounts. The agent keeps it current.
+# There are NO passwords here, and there must never be. Use your password manager.
+#
+# status:        unknown | existing | created | notWanted
+# signInMethod:  passwordManager | google | apple | microsoft | passkey | emailLink
+
+accounts:
+  - site: "LinkedIn"
+    url: "https://www.linkedin.com"
+    loginEmail: ""
+    signInMethod: ""
+    status: unknown
+    createdOn: ""
+    notes: ""
+  - site: "Indeed"
+    url: "https://www.indeed.com"
+    loginEmail: ""
+    signInMethod: ""
+    status: unknown
+    createdOn: ""
+    notes: ""
+
+# The agent adds one entry for each company portal where you made an account
+# (Workday, iCIMS, Taleo, and others), with the same fields.

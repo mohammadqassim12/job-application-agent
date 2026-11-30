@@ -1,0 +1,43 @@
+# Your personal details. The agent uses them to fill application forms.
+# This file stays on your computer. The private/ folder is not committed to git.
+#
+# Never put passwords, verification codes, ID numbers, or bank details in this file
+# or in any other file. Keep them in your password manager.
+
+fullName: ""
+preferredName: ""
+pronouns: ""                # optional
+email: ""                   # the address you use for job applications
+phone: ""                   # with the country code, for example "+1 555 010 0199"
+
+location:
+  streetAddress: ""         # optional; some forms make it mandatory
+  city: ""
+  region: ""                # state or province
+  postalCode: ""
+  country: ""
+  timeZone: ""              # for example "America/New_York"
+
+links:
+  linkedin: ""
+  github: ""
+  portfolio: ""
+  other: []
+
+# One entry for each country where you look for work.
+workAuthorization:
+  - country: ""
+    isAuthorized: true
+    needsSponsorship: false
+    details: ""             # for example "citizen", "permanent resident", "H-1B until 2027"
+
+availability:
+  noticePeriod: ""          # for example "2 weeks"
+  earliestStartDate: ""     # YYYY-MM-DD, or "immediately"
+  isWillingToRelocate: false
+  maxTravelPercent: 0
+
+currentEmployment:
+  company: ""               # the agent also adds this company to the blocklist
+  title: ""
+  mayContactEmployer: false

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{name}} - Resume</title>
+<style>
+  @page { size: {{paperSize}}; margin: 0.6in 0.7in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  h1 { margin: 0; font-size: 21pt; line-height: 1.15; }
+  .label { margin: 2pt 0 0; font-size: 11.5pt; color: #333; }
+  .contacts { margin: 5pt 0 0; padding: 0; list-style: none; font-size: 9.5pt; color: #333; }
+  .contacts li { display: inline-block; white-space: nowrap; }
+  .contacts li:not(:last-child)::after { content: "|"; margin: 0 6pt; color: #888; }
+  h2 { margin: 13pt 0 5pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #999; font-size: 10.5pt; letter-spacing: 0.06em; text-transform: uppercase; break-after: avoid; }
+  p { margin: 0 0 4pt; }
+  .entry { margin: 0 0 8pt; }
+  .entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; break-after: avoid; }
+  .entry-title { font-weight: bold; }
+  .entry-meta { flex-shrink: 0; font-size: 9.5pt; color: #333; white-space: nowrap; }
+  .entry-sub { color: #333; break-after: avoid; }
+  ul.points { margin: 3pt 0 0; padding-left: 14pt; }
+  ul.points li { margin: 0 0 2pt; break-inside: avoid; }
+  .skills p { margin: 0 0 2pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{name}}</h1>
+  {{#if label}}<p class="label">{{label}}</p>{{/if}}
+  <ul class="contacts">
+    {{#each contacts}}<li>{{#if href}}<a href="{{href}}">{{text}}</a>{{else}}{{text}}{{/if}}</li>{{/each}}
+  </ul>
+</header>
+
+{{#if summary}}
+<section>
+  <h2>Summary</h2>
+  <p>{{summary}}</p>
+</section>
+{{/if}}
+
+{{#if work.length}}
+<section>
+  <h2>Experience</h2>
+  {{#each work}}
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">{{position}}</span>
+      <span class="entry-meta">{{dates}}</span>
+    </div>
+    <div class="entry-sub">{{name}}{{#if location}}, {{location}}{{/if}}</div>
+    {{#if summary}}<p>{{summary}}</p>{{/if}}
+    {{#if highlights.length}}
+    <ul class="points">
+      {{#each highlights}}<li>{{this}}</li>{{/each}}
+    </ul>
+    {{/if}}
+  </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{#if projects.length}}
+<section>
+  <h2>Projects</h2>
+  {{#each projects}}
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">{{name}}</span>
+      {{#if url}}<span class="entry-meta"><a href="{{url}}">{{displayUrl}}</a></span>{{/if}}
+    </div>
+    {{#if description}}<p>{{description}}</p>{{/if}}
+    {{#if highlights.length}}
+    <ul class="points">
+      {{#each highlights}}<li>{{this}}</li>{{/each}}
+    </ul>
+    {{/if}}
+  </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{#if skills.length}}
+<section class="skills">
+  <h2>Skills</h2>
+  {{#each skills}}<p><strong>{{name}}:</strong> {{keywords}}</p>{{/each}}
+</section>
+{{/if}}
+
+{{#if education.length}}
+<section>
+  <h2>Education</h2>
+  {{#each education}}
+  <div class="entry">
+    <div class="entry-head">
+      <span class="entry-title">{{#if degree}}{{degree}}{{else}}{{institution}}{{/if}}</span>
+      <span class="entry-meta">{{dates}}</span>
+    </div>
+    <div class="entry-sub">{{#if degree}}{{institution}}{{/if}}{{#if score}}{{#if degree}}, {{/if}}{{score}}{{/if}}</div>
+  </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{#if certificates.length}}
+<section>
+  <h2>Certifications</h2>
+  {{#each certificates}}
+  <div class="entry-head">
+    <span>{{name}}{{#if issuer}}, {{issuer}}{{/if}}</span>
+    <span class="entry-meta">{{date}}</span>
+  </div>
+  {{/each}}
+</section>
+{{/if}}
+
+{{#if languages}}
+<section>
+  <h2>Languages</h2>
+  <p>{{languages}}</p>
+</section>
+{{/if}}
+</body>
+</html>
