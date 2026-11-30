@@ -53,15 +53,19 @@ These limits are deliberate. They protect your accounts and your reputation.
 
 ## Quick start
 
-1. Make your own copy of this repository with **Use this template** on GitHub, and make the copy **private**. Clone it to your computer. If you do not use git, use **Code > Download ZIP** on the repository page and unpack the file.
-2. Open the folder in the Claude desktop app (Code tab), or run `claude` in the folder.
-3. Type `/job-setup` and follow the steps. Allow 30 to 45 minutes. Have these ready:
-   - your resume as a PDF or Word file
-   - the links to your LinkedIn, GitHub, or portfolio pages
-   - a new blank Google Sheet (open `sheets.new` and copy its link)
-4. At the end of the setup, Claude does one supervised search with you and sets the schedule.
+1. **Get the files.** On GitHub, use **Use this template** to make your own copy, make the copy **private**, and clone it. If you do not use git, use **Code > Download ZIP** and unpack the file.
+2. **Run the setup check.** Open a terminal in the folder and run:
 
-You can stop the setup at any step and run `/job-setup` again later. It continues where it stopped.
+   ```bash
+   bash setup.sh
+   ```
+
+   It checks Node.js (and offers to install it on a Mac with Homebrew), installs the packages, makes your `private/` folder, runs a self-test, and looks for Google Chrome. It tells you what is missing. You can run it again at any time. On Windows, install [Node.js](https://nodejs.org) and run `npm install`, then `npm run setup:files`.
+3. **Start Claude.** Open the folder in the Claude desktop app (Code tab), or run `claude` in the folder. Type `/job-setup`.
+4. **Answer the questions.** Allow 30 to 45 minutes. Have your resume (PDF or Word) and a new blank Google Sheet (open `sheets.new`) ready. At the end, Claude does one search with you and sets the schedule.
+5. **Send applications.** Type "apply for 10 jobs".
+
+You can stop the setup at any step and type `/job-setup` again later. It continues where it stopped.
 
 ## Daily use
 
